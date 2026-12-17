@@ -25,7 +25,7 @@ export function PageHero({ tag, title, sub, tagClass = "tag-sky" }: { tag: strin
 
 export function FinalCTA() {
   return (
-    <section className="bg-[#06143a] py-16 sm:py-24" style={{ backgroundImage: "radial-gradient(#fff 1px,transparent 1px),radial-gradient(#9ee0f8 1px,transparent 1px)", backgroundSize: "90px 90px,140px 140px", backgroundPosition: "0 0,40px 60px" }}>
+    <section className="bg-navy py-16 sm:py-24" style={{ backgroundImage: "radial-gradient(#fff 1px,transparent 1px),radial-gradient(#26c6ff 1px,transparent 1px)", backgroundSize: "90px 90px,140px 140px", backgroundPosition: "0 0,40px 60px" }}>
       <div className="wrap">
         <div className="grid items-center gap-10 bg-hero-grad p-8 sm:p-16 lg:grid-cols-2">
           <div>

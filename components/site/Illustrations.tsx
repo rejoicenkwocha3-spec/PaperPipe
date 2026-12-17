@@ -6,39 +6,39 @@ export function PipeMachine({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 560 520" className={className} role="img" aria-label="Paper going into a pipe and coming out as structured data">
       <ellipse cx="280" cy="492" rx="230" ry="14" fill="#000" opacity=".12" />
       {/* machine body */}
-      <rect x="40" y="250" width="300" height="230" rx="40" fill="#fba5ea" {...S} />
+      <rect x="40" y="250" width="300" height="230" rx="40" fill="#ffa5ec" {...S} />
       <path d="M62 300c0-24 14-38 38-38" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" />
       <rect x="120" y="300" width="150" height="120" rx="60" fill="#000" />
       {/* paper entering */}
       <g className="floaty">
         <rect x="150" y="150" width="96" height="124" rx="6" fill="#fff" {...S} transform="rotate(-8 198 212)" />
-        <g stroke="#9ee0f8" strokeWidth="6" strokeLinecap="round" transform="rotate(-8 198 212)"><path d="M166 180h60M166 198h50M166 216h60M166 234h38" /></g>
+        <g stroke="#ddf4ff" strokeWidth="6" strokeLinecap="round" transform="rotate(-8 198 212)"><path d="M166 180h60M166 198h50M166 216h60M166 234h38" /></g>
       </g>
       {/* conveyor */}
-      <rect x="120" y="440" width="440" height="30" rx="15" fill="#fdb813" {...S} />
+      <rect x="120" y="440" width="440" height="30" rx="15" fill="#fec017" {...S} />
       {[150, 200, 250, 300, 350, 400, 450, 500].map((x) => <circle key={x} cx={x} cy="455" r="5" fill="#000" />)}
       {/* output cards */}
-      <rect x="380" y="340" width="120" height="100" rx="4" fill="#fbf55a" {...S} />
+      <rect x="380" y="340" width="120" height="100" rx="4" fill="#fef95d" {...S} />
       <path d="M398 366h84M398 386h60M398 406h72" stroke="#000" strokeWidth="5" strokeLinecap="round" />
-      <rect x="400" y="300" width="120" height="40" rx="4" fill="#55fb9f" {...S} />
+      <rect x="400" y="300" width="120" height="40" rx="4" fill="#5afda5" {...S} />
       <path d="M416 320h24" stroke="#000" strokeWidth="5" strokeLinecap="round" />
       <text x="452" y="326" fontSize="16" fontWeight="700" fontFamily="monospace">{"{ }"}</text>
       {/* pipe */}
       <path d="M270 360h70c30 0 40-20 40-20" fill="none" stroke="#000" strokeWidth="26" strokeLinecap="round" />
-      <path d="M270 360h70c30 0 40-20 40-20" fill="none" stroke="#9ee0f8" strokeWidth="16" strokeLinecap="round" />
+      <path d="M270 360h70c30 0 40-20 40-20" fill="none" stroke="#ddf4ff" strokeWidth="16" strokeLinecap="round" />
       {/* character */}
       <circle cx="500" cy="170" r="32" fill="#fff" {...S} />
       <path d="M470 160c4-28 50-28 60 0" fill="#000" />
-      <path d="M475 202c-20 40-14 100-14 100h78s6-60-14-100z" fill="#55fb9f" {...S} />
-      <path d="M474 304v120M526 304v120" stroke="#9ee0f8" strokeWidth="18" strokeLinecap="round" />
+      <path d="M475 202c-20 40-14 100-14 100h78s6-60-14-100z" fill="#5afda5" {...S} />
+      <path d="M474 304v120M526 304v120" stroke="#ddf4ff" strokeWidth="18" strokeLinecap="round" />
       <path d="M474 304v120M526 304v120" stroke="#000" strokeWidth="3" fill="none" transform="translate(-9 0)" opacity="0" />
-      <circle cx="440" cy="236" r="24" fill="#fbf55a" {...S} />
-      <path d="M432 258h16v14h-16z" fill="#fdb813" {...S} />
+      <circle cx="440" cy="236" r="24" fill="#fef95d" {...S} />
+      <path d="M432 258h16v14h-16z" fill="#fec017" {...S} />
       <path d="M470 232l-26 4" stroke="#000" strokeWidth="14" strokeLinecap="round" />
-      <path d="M470 232l-26 4" stroke="#55fb9f" strokeWidth="8" strokeLinecap="round" />
+      <path d="M470 232l-26 4" stroke="#5afda5" strokeWidth="8" strokeLinecap="round" />
       {/* sparks */}
       {[[60, 200], [330, 120], [540, 80], [90, 90]].map(([x, y], i) => (
-        <path key={i} d={`M${x} ${y - 14}l4 10 10 4-10 4-4 10-4-10-10-4 10-4z`} fill="#fbf55a" {...S} strokeWidth={2} />
+        <path key={i} d={`M${x} ${y - 14}l4 10 10 4-10 4-4 10-4-10-10-4 10-4z`} fill="#fef95d" {...S} strokeWidth={2} />
       ))}
     </svg>
   );
@@ -49,10 +49,10 @@ export function Hero3D({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 200" className={className} aria-hidden>
       <g {...S}>
-        <rect x="10" y="40" width="70" height="90" fill="#fff" /><rect x="22" y="28" width="70" height="90" fill="#fba5ea" />
+        <rect x="10" y="40" width="70" height="90" fill="#fff" /><rect x="22" y="28" width="70" height="90" fill="#ffa5ec" />
         <path d="M92 75c40 0 40 50 80 50s40-40 80-40" fill="none" strokeWidth="14" />
-        <path d="M92 75c40 0 40 50 80 50s40-40 80-40" fill="none" stroke="#fbf55a" strokeWidth="7" />
-        <rect x="270" y="50" width="110" height="26" fill="#9ee0f8" /><rect x="270" y="84" width="110" height="26" fill="#55fb9f" /><rect x="270" y="118" width="110" height="26" fill="#fdb813" />
+        <path d="M92 75c40 0 40 50 80 50s40-40 80-40" fill="none" stroke="#fef95d" strokeWidth="7" />
+        <rect x="270" y="50" width="110" height="26" fill="#ddf4ff" /><rect x="270" y="84" width="110" height="26" fill="#5afda5" /><rect x="270" y="118" width="110" height="26" fill="#fec017" />
       </g>
     </svg>
   );

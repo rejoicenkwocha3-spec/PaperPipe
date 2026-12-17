@@ -18,7 +18,7 @@ Run `supabase/migration.sql` in the Supabase SQL editor first. Deployment: see `
 
 ## Known limitations (honest status)
 - Not yet run against a live database: the migration must be applied and `GEMINI_API_KEY` / `SUPABASE_SERVICE_ROLE_KEY` / `STRIPE_WEBHOOK_SECRET` supplied before upload, AI and billing flows can be exercised.
-- The reference site was not reachable from the build environment; the design was matched from screenshots of five sections. Other reference pages (dropdown contents, product subpages, pricing) are interpreted, not audited.
+- Reference audit: palette and Inter Tight font were taken from the reference's own CSS tokens, and the homepage copy structure from its HTML. Its other pages were not screenshot-compared, so product/solution/pricing page layouts are interpreted. Its `/demos`, logo strip and parser-comparison mock-ups were deliberately left out (per brief). No fabricated customer claims or benchmark numbers are used.
 - Parsed Markdown is shown as plain text (no HTML rendering, avoiding XSS).
 - Webhook delivery of results is **not built**; it is not advertised on the site.
 - Cancelling a subscription is handled via Stripe; there is no in-app portal.

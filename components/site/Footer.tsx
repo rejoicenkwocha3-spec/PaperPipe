@@ -4,7 +4,7 @@ const COLS = [
   { t: "Product", l: [["Overview", "/product"], ["Parse", "/product/parse"], ["Extract", "/product/extract"], ["Ask", "/product/ask"], ["Export", "/product/export"], ["Pricing", "/pricing"]] },
   { t: "Solutions", l: [["Finance", "/solutions/finance"], ["Healthcare", "/solutions/healthcare"], ["Legal", "/solutions/legal"], ["Logistics", "/solutions/logistics"], ["Insurance", "/solutions/insurance"]] },
   { t: "Resources", l: [["Documentation", "/docs"], ["Guides", "/resources"], ["Security", "/security"]] },
-  { t: "Company", l: [["About", "/about"], ["Contact", "/contact"], ["Terms", "/terms"], ["Privacy", "/privacy"]] },
+  { t: "Company", l: [["About", "/about"], ["Partners", "/partners"], ["Careers", "/careers"], ["Contact", "/contact"], ["Terms", "/terms"], ["Privacy", "/privacy"]] },
   { t: "Get started", l: [["Create account", "/signup"], ["Sign in", "/login"], ["Reset password", "/forgot-password"]] },
 ];
 export default function Footer() {

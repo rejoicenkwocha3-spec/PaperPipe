@@ -20,6 +20,8 @@ export const NAV = [
   ]},
   { label: "Company", items: [
     { href: "/about", title: "About", desc: "Why we are building PaperPipe" },
+    { href: "/partners", title: "Partners", desc: "Build with PaperPipe" },
+    { href: "/careers", title: "Careers", desc: "Join the team" },
     { href: "/contact", title: "Contact", desc: "Talk to our team" },
   ]},
 ];
