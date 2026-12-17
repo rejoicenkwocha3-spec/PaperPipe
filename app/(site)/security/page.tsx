@@ -1,0 +1,9 @@
+import { FinalCTA, PageHero } from "@/components/site/Sections";
+import { Icon } from "@/components/site/Illustrations";
+export const metadata = { title: "Security" };
+const I = [["key", "Per-account isolation", "Every table is protected by row-level security. A query can only ever return rows that belong to the signed-in account."], ["shield", "Private file storage", "Uploads go into a private bucket under your account's folder. There are no public file URLs."], ["bolt", "Server-side secrets", "AI and billing credentials live on the server only and never reach the browser."], ["card", "Payments by Stripe", "We never see or store card details. Plan changes are applied only after Stripe's signed confirmation reaches our server."], ["users", "Authentication", "Email and password sign-in with session cookies, password recovery, and protected application routes."], ["doc", "Your control", "You can delete any document and its stored file from your workspace at any time."]];
+export default function Security() {
+  return (<><PageHero tag="Security" title="Your documents are yours. We built it that way." sub="A plain description of how PaperPipe protects the files you upload." />
+    <section className="py-20"><div className="wrap grid gap-6 md:grid-cols-2 lg:grid-cols-3">{I.map(([i, t, d], k) => <div key={t} className={`card p-8 ${["bg-yellow", "bg-pink", "bg-sky", "bg-mint", "bg-yellow-soft", "bg-pink-soft"][k]}`}><Icon name={i} className="h-10 w-10" /><h2 className="mt-5 text-2xl font-extrabold">{t}</h2><p className="mt-3">{d}</p></div>)}</div>
+      <div className="wrap mt-10"><p className="max-w-3xl text-[#444]">Documents are sent to a third-party AI model (Google Gemini) for processing. Do not upload data you are not permitted to share with a processor. We make no compliance certifications claims on this page.</p></div></section><FinalCTA /></>);
+}
