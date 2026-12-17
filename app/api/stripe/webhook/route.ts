@@ -1,16 +1,7 @@
-import crypto from "crypto";
+import { verifyStripeSignature as verify } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { planByAmount } from "@/lib/plans";
 export const runtime = "nodejs";
-
-/** Verifies Stripe's signature (HMAC-SHA256, 5 min tolerance) without trusting the redirect. */
-function verify(payload: string, header: string, secret: string) {
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=") as [string, string]));
-  const t = parts.t; const sig = header.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
-  if (!t || !sig.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
-  const expected = crypto.createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex");
-  return sig.some((s) => s.length === expected.length && crypto.timingSafeEqual(Buffer.from(s), Buffer.from(expected)));
-}
 
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET; if (!secret) return new Response("Webhook not configured", { status: 503 });

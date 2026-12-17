@@ -3,7 +3,14 @@ import { json, requireUser, errMsg } from "@/lib/api";
 import { getAccount } from "@/lib/usage";
 import { fieldSchema } from "@/lib/validation";
 import { extractFields, filePart } from "@/lib/gemini";
+import { deliverWebhook } from "@/lib/webhooks";
 export const maxDuration = 300;
+
+async function notify(sb: import("@supabase/supabase-js").SupabaseClient, userId: string, event: string, data: unknown) {
+  const { data: hook } = await sb.from("webhooks").select("url,secret,active").eq("user_id", userId).maybeSingle();
+  if (hook?.active) { const ok = await deliverWebhook(hook, event, data); await sb.from("webhooks").update({ last_status: ok ? "ok" : "failed" }).eq("user_id", userId); }
+}
+
 
 const body = z.object({ schema_id: z.string().uuid() });
 
@@ -22,6 +29,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const { data, error } = await sb.from("extractions").insert({ user_id: user.id, document_id: id, schema_id: schema.id, schema_name: schema.name, result }).select().single();
     if (error) throw error;
     await sb.from("usage_events").insert({ user_id: user.id, document_id: id, kind: "extract", pages: doc.pages });
+    if (["growth", "scale"].includes(acct.plan.id)) await notify(sb, user.id, "extraction.completed", { extraction_id: data.id, document_id: id, filename: doc.filename, schema: schema.name, result });
     return json({ extraction: data }, 201);
   } catch (e) { return json({ error: errMsg(e) }, 500); }
 }

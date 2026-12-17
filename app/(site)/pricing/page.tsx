@@ -5,7 +5,7 @@ export const metadata = { title: "Pricing" };
 const ROWS: [string, (p: (typeof PLANS)[number]) => string][] = [
   ["Pages per month", (p) => p.pages.toLocaleString()], ["Monthly price", (p) => (p.price ? `$${p.price}` : "$0")],
   ["Saved schemas", (p) => ({ free: "3", starter: "20", growth: "Unlimited", scale: "Unlimited" }[p.id]!)],
-  ["Ask your documents", () => "Included"], ["JSON, CSV, Markdown export", () => "Included"],
+  ["Ask your documents", () => "Included"], ["Webhook delivery", (p) => (["growth", "scale"].includes(p.id) ? "Included" : "—")], ["JSON, CSV, Markdown export", () => "Included"],
   ["Priority support", (p) => (p.id === "scale" ? "Included" : p.id === "free" ? "—" : "Email")],
 ];
 export default function Pricing() {

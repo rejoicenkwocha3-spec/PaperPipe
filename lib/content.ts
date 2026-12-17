@@ -39,7 +39,7 @@ export const PRODUCTS: ProductPage[] = [
       { icon: "export", title: "JSON for systems", body: "Clean, typed JSON that maps straight to your tables and APIs." },
       { icon: "table", title: "CSV for spreadsheets", body: "One row per extraction, one column per field. Opens in any spreadsheet." },
       { icon: "doc", title: "Markdown for knowledge bases", body: "Parsed documents export as Markdown that search and AI tools can index." },
-      { icon: "plug", title: "Copy and paste ready", body: "Copy any result to the clipboard in one click, or download it as a file." }],
+      { icon: "plug", title: "Webhooks", body: "On Growth and Scale, every processed document and extraction is POSTed to your URL with a signed payload." }],
     steps: ["Open a document or extraction", "Choose a format", "Download or copy", "Load it into your tool"],
     faq: [["Can I export everything at once?", "Yes. The Extractions page exports every result as one CSV."], ["Are exports watermarked?", "Never."]] },
 ];

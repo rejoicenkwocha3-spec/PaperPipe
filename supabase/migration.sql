@@ -102,3 +102,12 @@ insert into storage.buckets (id, name, public, file_size_limit) values ('documen
 create policy "own files read" on storage.objects for select using (bucket_id='documents' and auth.uid()::text = (storage.foldername(name))[1]);
 create policy "own files insert" on storage.objects for insert with check (bucket_id='documents' and auth.uid()::text = (storage.foldername(name))[1]);
 create policy "own files delete" on storage.objects for delete using (bucket_id='documents' and auth.uid()::text = (storage.foldername(name))[1]);
+
+-- Webhook delivery (Growth and Scale plans)
+create table if not exists public.webhooks (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  url text not null, secret text not null default encode(gen_random_bytes(24),'hex'),
+  active boolean not null default true, last_status text, created_at timestamptz not null default now()
+);
+alter table public.webhooks enable row level security;
+create policy "own webhook" on public.webhooks for all using (auth.uid() = user_id) with check (auth.uid() = user_id);

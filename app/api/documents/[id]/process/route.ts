@@ -1,7 +1,14 @@
 import { json, requireUser, errMsg } from "@/lib/api";
 import { getAccount } from "@/lib/usage";
 import { filePart, parseToMarkdown } from "@/lib/gemini";
+import { deliverWebhook } from "@/lib/webhooks";
 export const maxDuration = 300;
+
+async function notify(sb: import("@supabase/supabase-js").SupabaseClient, userId: string, event: string, data: unknown) {
+  const { data: hook } = await sb.from("webhooks").select("url,secret,active").eq("user_id", userId).maybeSingle();
+  if (hook?.active) { const ok = await deliverWebhook(hook, event, data); await sb.from("webhooks").update({ last_status: ok ? "ok" : "failed" }).eq("user_id", userId); }
+}
+
 
 export async function POST(_: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params; const { sb, user } = await requireUser(); if (!user) return json({ error: "Not signed in" }, 401);
@@ -20,6 +27,7 @@ export async function POST(_: Request, { params }: { params: Promise<{ id: strin
     if (!markdown) throw new Error("No content could be read from this document");
     await sb.from("documents").update({ status: "done", markdown }).eq("id", id);
     await sb.from("usage_events").insert({ user_id: user.id, document_id: id, kind: "parse", pages: doc.pages });
+    if (["growth", "scale"].includes(acct.plan.id)) await notify(sb, user.id, "document.processed", { document_id: id, filename: doc.filename, pages: doc.pages, markdown });
     return json({ ok: true });
   } catch (e) {
     await sb.from("documents").update({ status: "failed", error: errMsg(e) }).eq("id", id);

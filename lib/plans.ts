@@ -10,7 +10,7 @@ export const PLANS: Plan[] = [
   { id: "starter", name: "Starter", price: 47, amountCents: 4700, pages: 400, blurb: "For individuals and small teams automating a few document flows.",
     link: process.env.NEXT_PUBLIC_STRIPE_LINK_STARTER, features: ["400 pages per month", "Everything in Free", "20 saved schemas", "Batch processing", "Email support"] },
   { id: "growth", name: "Growth", price: 57, amountCents: 5700, pages: 1000, highlight: true, blurb: "For growing teams with steady document volume.",
-    link: process.env.NEXT_PUBLIC_STRIPE_LINK_GROWTH, features: ["1,000 pages per month", "Everything in Starter", "Unlimited schemas", "Email support"] },
+    link: process.env.NEXT_PUBLIC_STRIPE_LINK_GROWTH, features: ["1,000 pages per month", "Everything in Starter", "Unlimited schemas", "Webhook delivery of results"] },
   { id: "scale", name: "Scale", price: 97, amountCents: 9700, pages: 3000, blurb: "For operations teams running document pipelines daily.",
     link: process.env.NEXT_PUBLIC_STRIPE_LINK_SCALE, features: ["3,000 pages per month", "Everything in Growth", "Unlimited schemas", "Priority support", "Usage reporting"] },
 ];
